@@ -1,5 +1,7 @@
 version: "3.1"
 
+# bot's responses to the users
+
 intents:
   - greet
   - goodbye
@@ -7,27 +9,45 @@ intents:
   - deny
   - mood_great
   - mood_unhappy
+  - thanks
+  - ask_weather_report
   - bot_challenge
+
+entities:
+  - location
 
 responses:
   utter_greet:
-  - text: "Hey! How are you?"
+    - text: "Hey! How are you?"
 
   utter_cheer_up:
-  - text: "Here is something to cheer you up:"
-    image: "https://i.imgur.com/nGF1K8f.jpg"
+    - text: "Here is something to cheer you up:"
+      image: "https://i.imgur.com/nGF1K8f.jpg"
 
   utter_did_that_help:
-  - text: "Did that help you?"
+    - text: "Did that help you?"
 
   utter_happy:
-  - text: "Great, carry on!"
+    - text: "Great, carry on!"
 
   utter_goodbye:
-  - text: "Bye"
+    - text: "Bye"
+
+  utter_welcome:
+    - text: "You are welcome."
 
   utter_iamabot:
-  - text: "I am a bot, powered by Rasa."
+    - text: "I am a bot, powered by Rasa."
+
+slots:
+  location:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: location
+
+actions:
+  - action_weather_report
 
 session_config:
   session_expiration_time: 60
